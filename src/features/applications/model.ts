@@ -1,4 +1,4 @@
-import { localDate } from "@/lib/dates";
+import { localDate } from "../../lib/dates";
 
 export const statuses = ["Saved", "Applied", "Interviewing", "Offer", "Rejected", "Withdrawn"] as const;
 export const arrangements = ["Remote", "Hybrid", "On-site"] as const;
@@ -17,8 +17,10 @@ export type Application = {
   level: string;
   salaryMin: string;
   salaryMax: string;
-  compensation: typeof compensationOptions[number];
+  salaryCurrency?: string;
+  compensation: "" | typeof compensationOptions[number];
   appliedOn: string;
+  addedOn?: string;
   resume: string;
   referral: string;
   url: string;
@@ -57,7 +59,7 @@ export function findDuplicates(draft: Application, applications: readonly Applic
 }
 
 export function newestFirst(a: Application, b: Application) {
-  return b.appliedOn.localeCompare(a.appliedOn);
+  return (b.appliedOn || b.addedOn || "").localeCompare(a.appliedOn || a.addedOn || "");
 }
 
 export function followUps(applications: readonly Application[]) {

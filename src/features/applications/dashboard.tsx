@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { ArrowRight, BriefcaseBusiness, CalendarDays, CircleCheck, MessagesSquare, Send } from "lucide-react";
 import { PageHeading } from "@/components/page-heading";
+import { QuickJobImport } from "@/features/job-import/quick-import";
 import { AddApplicationButton } from "./actions";
 import { ApplicationTable } from "./application-table";
 import { FollowUpList } from "./follow-up-list";
@@ -33,6 +34,7 @@ export function Dashboard() {
           </article>
         ))}
       </section>
+      <QuickJobImport />
       <div className="dashboard-grid">
         <section className="panel recent-panel" aria-labelledby="recent-heading">
           <div className="panel-header">

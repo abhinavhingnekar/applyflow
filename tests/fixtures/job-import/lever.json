@@ -1,0 +1,11 @@
+{
+  "id": "aaaaaaaa-bbbb-4ccc-8ddd-eeeeeeeeeeee",
+  "text": "Research Lead",
+  "categories": {"location":"Toronto, ON","allLocations":["Toronto, ON","Ottawa, ON"],"commitment":"Contract"},
+  "workplaceType": "remote",
+  "description": "<p>Research how people find jobs.</p>",
+  "lists": [{"text":"Responsibilities","content":"<li>Interview participants.</li><li>Share findings.</li>"}],
+  "salaryRange": {"currency":"CAD","interval":"per hour","min":51.5,"max":70},
+  "salaryDescription": "<p>Base pay for this contract.</p>",
+  "additional": "<p>Apply through the posting.</p>"
+}
