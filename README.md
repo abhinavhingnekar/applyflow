@@ -58,9 +58,9 @@ Descriptions are stored as plain text, up to 60,000 characters. A clearly labele
 | Application persistence after reload | User UAT complete. |
 | Paste-based extraction | User UAT complete. |
 | Duplicate application detection | User UAT complete. |
-| Sponsorship extraction | Implemented and covered by the Capital One regression test. User retest pending. |
+| Sponsorship extraction | User UAT complete. Capital One requisition **R1007818** displayed **Unavailable**. |
 
-For the sponsorship retest, import the Capital One **Principal Auditor - Global Finance Team** posting (requisition **R1007818**). The expected sponsorship value is **Unavailable**. The same fixture checks an annual salary range of **109,900–150,500 USD** across the listed locations.
+The Capital One **Principal Auditor - Global Finance Team** regression fixture also checks an annual salary range of **109,900–150,500 USD** across the listed locations.
 
 ## Validation
 
