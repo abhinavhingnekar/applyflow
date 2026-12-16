@@ -9,6 +9,7 @@ import { removeApplication, useSeedApplications } from "./store";
 
 const ActionsContext = createContext<{
   edit: (application?: Application) => void;
+  importFromUrl: (url: string) => void;
   remove: (application: Application) => void;
 } | null>(null);
 
@@ -25,19 +26,20 @@ export function AddApplicationButton() {
 
 export function ApplicationActions({ children }: { children: ReactNode }) {
   useSeedApplications();
-  const [draft, setDraft] = useState<Application | null>(null);
+  const [form, setForm] = useState<{ draft: Application; importUrl?: string } | null>(null);
   const [deleting, setDeleting] = useState<Application | null>(null);
   const [deleteError, setDeleteError] = useState(false);
   const [notice, setNotice] = useState("");
 
   return (
     <ActionsContext value={{
-      edit: (application) => { setNotice(""); setDraft(application ?? blankApplication()); },
+      edit: (application) => { setNotice(""); setForm({ draft: application ?? blankApplication() }); },
+      importFromUrl: (url) => { setNotice(""); setForm({ draft: blankApplication(), importUrl: url }); },
       remove: (application) => { setNotice(""); setDeleteError(false); setDeleting(application); },
     }}>
       {children}
-      {draft && <ApplicationForm initial={draft} onClose={() => setDraft(null)} onSave={(editing) => {
-        setDraft(null);
+      {form && <ApplicationForm initial={form.draft} importUrl={form.importUrl} onClose={() => setForm(null)} onSave={(editing) => {
+        setForm(null);
         setNotice(editing ? "Application updated." : "Application added.");
       }} />}
       {deleting && (

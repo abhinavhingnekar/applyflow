@@ -1,0 +1,11 @@
+{
+  "id": 771,
+  "requisition_id": "GH-771",
+  "company_name": "Fictional Greenhouse Employer",
+  "title": "Software Engineer",
+  "location": { "name": "Boston, MA" },
+  "content": "&lt;p&gt;Build distributed systems.&lt;/p&gt;&lt;p&gt;Work arrangement: Hybrid&lt;/p&gt;&lt;script&gt;hidden payload&lt;/script&gt;",
+  "pay_input_ranges": [
+    { "min_cents": 12000000, "max_cents": 14500000, "currency_type": "USD", "interval": "year" }
+  ]
+}

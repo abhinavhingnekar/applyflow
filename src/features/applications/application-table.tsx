@@ -61,7 +61,7 @@ export function ApplicationTable({ applications, full = false, filtered = false 
               <td>{application.position}{full && application.jobId && <small>{application.jobId}</small>}</td>
               {full && <td>{application.location || "—"}{application.arrangement && <small>{application.arrangement}</small>}</td>}
               <td><StatusBadge status={application.status} /></td>
-              <td className="date-cell">{formatDate(application.appliedOn)}</td>
+              <td className="date-cell">{application.appliedOn ? formatDate(application.appliedOn) : "—"}</td>
               <td><div className="row-actions">
                 <button type="button" className="icon-button" onClick={() => edit(application)}
                   aria-label={`Edit ${application.position} at ${application.company}`} title="Edit application">
